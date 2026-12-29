@@ -1,0 +1,35 @@
+<article class="event-card">
+  <a class="image-link" [routerLink]="['/events', event().id]" [attr.aria-label]="'View details for ' + event().title">
+    <img [src]="event().imageUrl" [alt]="event().title + ' event illustration'" loading="lazy">
+    <span class="category-label">{{ event().category | uppercase }}</span>
+  </a>
+  <div class="card-content">
+    <p class="event-date">{{ event().date | date: 'EEE, MMM d, y' }}</p>
+    <h2>{{ event().title }}</h2>
+    <p class="event-place"><span aria-hidden="true">⌖</span> {{ event().place }}</p>
+    <div class="card-bottom">
+      <p class="price">
+        @if (event().price === 0) {
+          <span class="free-label">Free</span>
+        } @else {
+          {{ event().price | currency: 'TND': 'symbol': '1.0-0' }}
+        }
+      </p>
+      <button
+        type="button"
+        class="favorite-button"
+        [class.saved]="isFavorite()"
+        [attr.aria-pressed]="isFavorite()"
+        [attr.aria-label]="(isFavorite() ? 'Remove ' : 'Add ') + event().title + (isFavorite() ? ' from' : ' to') + ' favorites'"
+        (click)="toggleFavorite()">
+        <span aria-hidden="true">{{ isFavorite() ? '♥' : '♡' }}</span>
+        @if (isFavorite()) {
+          <span>Saved</span>
+        } @else {
+          <span>Save</span>
+        }
+      </button>
+    </div>
+    <a class="details-link" [routerLink]="['/events', event().id]">View details <span aria-hidden="true">→</span></a>
+  </div>
+</article>

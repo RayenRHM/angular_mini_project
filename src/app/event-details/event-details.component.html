@@ -1,0 +1,35 @@
+@if (event; as selectedEvent) {
+  <article class="detail-page">
+    <a class="back-link" routerLink="/events"><span aria-hidden="true">←</span> Back to all events</a>
+    <div class="detail-card">
+      <img class="detail-image" [src]="selectedEvent.imageUrl" [alt]="selectedEvent.title + ' event illustration'">
+      <div class="detail-copy">
+        <p class="eyebrow">{{ selectedEvent.category }} · {{ selectedEvent.date | date: 'MMMM y' }}</p>
+        <h1>{{ selectedEvent.title }}</h1>
+        <p class="description">{{ selectedEvent.description }}</p>
+        <dl class="event-info">
+          <div>
+            <dt>When</dt>
+            <dd>{{ selectedEvent.date | date: 'EEEE, MMMM d, y' }}</dd>
+          </div>
+          <div>
+            <dt>Where</dt>
+            <dd>{{ selectedEvent.place }}</dd>
+          </div>
+          <div>
+            <dt>Entry</dt>
+            <dd>@if (selectedEvent.price === 0) { Free } @else { {{ selectedEvent.price | currency: 'TND': 'symbol': '1.0-0' }} }</dd>
+          </div>
+        </dl>
+        <a class="more-link" routerLink="/events">Explore more events <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </article>
+} @else {
+  <section class="missing-event">
+    <p class="eyebrow">Event not found</p>
+    <h1>That event has moved on.</h1>
+    <p>We could not find an event with that number. Browse the catalog to see what is coming up.</p>
+    <a class="more-link" routerLink="/events">Back to all events <span aria-hidden="true">→</span></a>
+  </section>
+}
